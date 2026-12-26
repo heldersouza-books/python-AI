@@ -12,7 +12,7 @@ Este pacote acompanha o livro **Python para IA e Automação** e reúne:
   `teste_local.py`, `tests/test_autoops_saude.py`, `tests/test_cap26.py` e
   `tests/teste_central.py`);
 - 14 soluções `desafio-real.py` (capítulos 1 a 14), reconstruídas dos
-  enunciados;
+  enunciados; + CH-015-R a CH-025-R enunciados em cap-15 a cap-25;
 - `codigo/cap20/final/manuais.py` como **stub** deliberado, com `TODO`;
 - auxiliares reconstruídos (`codigo/cap22/final/ferramentas_mcp.py`,
   `codigo/cap24/final/autoops_saude.py`, `codigo/cap25/final/avisos.py`).
