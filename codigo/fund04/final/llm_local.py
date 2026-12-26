@@ -1,5 +1,6 @@
-# Fonte: fundamentos/fund-04.md:91, 166, 178, 205
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
+# Fontes: fundamentos/fund-04.md:91,107-127,166,178,205.
+# Revisão semântica humana pendente.
 
 # Converte o pedido e a resposta em JSON
 import json
@@ -16,7 +17,7 @@ import urllib.request
 # Endereço fixo do Ollama na própria máquina
 ENDERECO = "http://127.0.0.1:11434/api/generate"
 
-# Diz se a palavra tem formato de IPv4
+# Diz se a palavra tem quatro octetos IPv4 válidos
 def eh_ip(palavra):
 
     # IP tem quatro partes separadas por ponto
@@ -35,6 +36,12 @@ def eh_ip(palavra):
         if not parte.isdigit():
 
             # Devolve que não é IP
+            return False
+
+        # Octeto IPv4 precisa estar entre zero e 255
+        if not 0 <= int(parte) <= 255:
+
+            # Faixa impossível não é endereço IPv4
             return False
 
     # Quatro partes de dígitos: é IP

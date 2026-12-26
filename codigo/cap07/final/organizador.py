@@ -1,111 +1,76 @@
 # Fonte: capitulos/cap-07.md:98, 122, 146, 185, 210
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+# RECONSTRUÍDO por montagem de blocos do manuscrito — não é original confirmado.
+# Correção editorial 2026-12-26: --dry-run e --executar implementados.
 
-# Traz os caminhos de arquivo e pasta
-from pathlib import Path
-
-# Define a pasta que será organizada
-ORIGEM = Path("relatorios")
-
-# Percorre os itens em ordem de nome
-for item in sorted(ORIGEM.iterdir()):
-
-    # Mostra nome e se é arquivo
-    print(item.name, item.is_file())
-
-# Traz a leitura da data de modificação
 from datetime import datetime
-
-# Lê quando o arquivo foi modificado
-instante = item.stat().st_mtime
-
-# Converte o instante em data legível
-data = datetime.fromtimestamp(instante)
-
-# Monta o nome da pasta do mês
-mes = data.strftime("%Y-%m")
-
-# Monta o destino dentro da pasta do mês
-destino = ORIGEM / mes / item.name
-
-# Mostra origem e destino planejados
-print(item, "->", destino)
-
-# Define a função que monta o plano
-def montar_plano() -> list:
-
-    # Começa com o plano vazio
-    plano = []
-
-    # Percorre os itens em ordem de nome
-    for item in sorted(ORIGEM.iterdir()):
-
-        # Ignora o que não for arquivo
-        if not item.is_file():
-
-            # Passa para o próximo item
-            continue
-
-        # Lê quando o arquivo foi modificado
-        instante = item.stat().st_mtime
-
-        # Converte o instante em data legível
-        data = datetime.fromtimestamp(instante)
-
-        # Monta o nome da pasta do mês
-        mes = data.strftime("%Y-%m")
-
-        # Monta o destino dentro da pasta do mês
-        destino = ORIGEM / mes / item.name
-
-        # Guarda origem e destino no plano
-        plano.append((item, destino))
-
-    # Devolve o plano completo
-    return plano
-
-# Traz a criação do arquivo compactado
+import hashlib
+from pathlib import Path
+import shutil
+import sys
 import zipfile
 
-# Define o nome da cópia compactada
+ORIGEM = Path("relatorios")
 BACKUP = Path("relatorios-backup.zip")
 
-# Define a função que cria a cópia
-def criar_backup(plano: list) -> None:
 
-    # Abre o ZIP para escrita compactada
-    with zipfile.ZipFile(BACKUP, "w",
-        zipfile.ZIP_DEFLATED) as pacote:
+def montar_plano() -> list[tuple[Path, Path]]:
+    plano = []
+    for item in sorted(ORIGEM.iterdir()):
+        if not item.is_file():
+            continue
+        data = datetime.fromtimestamp(item.stat().st_mtime)
+        destino = ORIGEM / data.strftime("%Y-%m") / item.name
+        plano.append((item, destino))
+    return plano
 
-        # Percorre cada arquivo do plano
-        for origem, destino in plano:
 
-            # Guarda o arquivo só com o nome
+def criar_backup(plano: list[tuple[Path, Path]]) -> None:
+    with zipfile.ZipFile(BACKUP, "w", zipfile.ZIP_DEFLATED) as pacote:
+        for origem, _ in plano:
             pacote.write(origem, arcname=origem.name)
 
-# Traz o cálculo da impressão digital
-import hashlib
 
-# Define a função que calcula o hash
 def calcular_hash(caminho: Path) -> str:
-
-    # Cria o calculador SHA-256 vazio
     resumo = hashlib.sha256()
-
-    # Abre o arquivo para leitura binária
     with caminho.open("rb") as arquivo:
-
-        # Lê o primeiro bloco do arquivo
         bloco = arquivo.read(8192)
-
-        # Repete enquanto houver conteúdo
         while bloco:
-
-            # Alimenta o cálculo com o bloco
             resumo.update(bloco)
-
-            # Lê o próximo bloco do arquivo
             bloco = arquivo.read(8192)
-
-    # Devolve o hash em texto hexadecimal
     return resumo.hexdigest()
+
+
+def main() -> None:
+    argumentos = sys.argv[1:]
+    if argumentos not in ([], ["--dry-run"], ["--executar"]):
+        raise SystemExit("Uso: python organizador.py [--dry-run|--executar]")
+
+    executar = argumentos == ["--executar"]
+    plano = montar_plano()
+
+    for origem, destino in plano:
+        print(f"{origem} -> {destino}")
+
+    if not executar:
+        print("Simulação: nada foi movido.")
+        return
+
+    if not plano:
+        print("Nada para executar.")
+        return
+
+    criar_backup(plano)
+    print("Backup criado:", BACKUP)
+    print("SHA-256:", calcular_hash(BACKUP))
+
+    for origem, destino in plano:
+        if destino.exists():
+            print("Destino já existe; mantido:", destino)
+            continue
+        destino.parent.mkdir(exist_ok=True)
+        shutil.move(str(origem), str(destino))
+        print("Movido:", origem, "->", destino)
+
+
+if __name__ == "__main__":
+    main()

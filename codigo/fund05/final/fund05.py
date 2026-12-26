@@ -1,5 +1,12 @@
-# Fonte: fundamentos/fund-05.md:22, 51, 73, 97, 121, 153, 195, 262
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
+# Fontes: fundamentos/fund-05.md:22,51,73,97,121,153,195,262 e prosa:145-153.
+# Revisão semântica humana pendente.
+
+import functools
+import re
+import time
+from dataclasses import dataclass
+from pathlib import Path
 
 # Níveis aceitos, em tupla que não muda
 NIVEIS = ("INFO", "AVISO", "ERRO")
@@ -71,6 +78,15 @@ def linhas_de_erro(linhas):
 
             # Pausa aqui e entrega esta linha
             yield limpar_linha(linha)
+
+# Lê o arquivo sem carregar todas as linhas na memória
+def linhas_do_arquivo(caminho):
+
+    # O arquivo fecha quando o gerador termina
+    with Path(caminho).open(encoding="utf-8") as arquivo:
+
+        # Entrega uma linha por vez ao consumidor
+        yield from arquivo
 
 # Cria o gerador, sem ler nada ainda
 erros = linhas_de_erro(

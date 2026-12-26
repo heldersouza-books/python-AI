@@ -1,5 +1,6 @@
-# Fonte: capitulos/cap-09.md:98, 142, 188, 229, 275, 293
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
+# Fontes: capitulos/cap-09.md:98,142,166,188,229,275,293.
+# Revisão semântica humana pendente.
 
 # Traz a leitura de planilha em texto
 import csv
@@ -71,9 +72,14 @@ def gerar_excel(despesas: list) -> None:
     # Percorre as despesas lidas
     for despesa in despesas:
 
-        # Escreve uma linha por despesa
-        aba.append([despesa["categoria"],
-                    despesa["valor"]])
+        # Categoria do CSV é texto, nunca fórmula Excel
+        linha = aba.max_row + 1
+        celula_categoria = aba.cell(row=linha, column=1)
+        celula_categoria.value = str(despesa["categoria"])
+        celula_categoria.data_type = "s"
+
+        # Valor continua numérico para soma e formatação
+        aba.cell(row=linha, column=2, value=despesa["valor"])
 
     # Calcula a linha do total
     linha_total = len(despesas) + 2
