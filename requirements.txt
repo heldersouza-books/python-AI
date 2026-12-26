@@ -1,0 +1,18 @@
+# Runtime — versões citadas no livro (fixadas)
+fastapi==0.168.3
+httpx==0.28.1
+mcp==2.4.0
+psutil==7.2.2
+psycopg[binary]==3.3.10
+pydantic==2.13.5
+uvicorn==0.58.0
+
+# Runtime — citadas sem versão no livro; confirmar em instalação limpa
+docker==7.2.0
+fpdf2==2.9.0
+netmiko==4.8.0
+openpyxl==3.1.5
+paramiko==5.1.0
+playwright==1.66.1
+pypdf==7.4.2
+PyYAML==6.0.5

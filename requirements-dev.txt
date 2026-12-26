@@ -1,0 +1,6 @@
+# Desenvolvimento — citados no livro (fixados)
+pytest==9.2.0
+pip-audit==2.10.1
+
+# Tooling da remediação — NÃO citado no livro
+# ruff==X.Y.Z  # inferido; remover esta seção se a remediação não adotar
