@@ -112,20 +112,69 @@ def classificar_lote(itens: list[str], modelo: str | None = None,
     return resultados
 
 
+def medir(resultados: list[Triagem | None],
+          gabarito: list[dict]) -> dict:
+    """Conta acertos de categoria, urgência e dos dois campos juntos."""
+    total = len(gabarito)
+    if total == 0 or len(resultados) != total:
+        raise ValueError("resultados e gabarito precisam ter o mesmo tamanho")
+    acertos_categoria = 0
+    acertos_urgencia = 0
+    acertos_ambos = 0
+    for resultado, esperado in zip(resultados, gabarito):
+        if resultado is None:
+            continue
+        categoria_ok = resultado.categoria == esperado["categoria"]
+        urgencia_ok = resultado.urgencia == esperado["urgencia"]
+        acertos_categoria += int(categoria_ok)
+        acertos_urgencia += int(urgencia_ok)
+        acertos_ambos += int(categoria_ok and urgencia_ok)
+    return {
+        "categoria": acertos_categoria / total,
+        "urgencia": acertos_urgencia / total,
+        "ambos": acertos_ambos / total,
+        "acertos": acertos_ambos,
+        "total": total,
+    }
+
+
+def ler_itens(caminho) -> list[str]:
+    """Lê o arquivo JSON com a lista de itens em texto."""
+    import json
+    from pathlib import Path
+
+    dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
+    if not isinstance(dados, list):
+        raise ValueError("arquivo precisa conter uma lista de itens")
+    itens = []
+    for item in dados:
+        if isinstance(item, dict) and isinstance(item.get("texto"), str):
+            item = item["texto"]
+        if not isinstance(item, str):
+            raise ValueError("cada item precisa ser texto")
+        itens.append(item)
+    return itens
+
+
 if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("item")
+    parser.add_argument("itens")
     parser.add_argument("--so-mascarar", action="store_true")
     args = parser.parse_args()
-    if args.so_mascarar:
-        print(preparar_item(args.item))
-    else:
-        try:
-            triagem = classificar(args.item)
-        except (ValueError, httpx.HTTPError) as erro:
-            print(type(erro).__name__)
-            raise SystemExit(1)
-        print(triagem.model_dump_json())
-        print(fila(triagem))
+    try:
+        itens = ler_itens(args.itens)
+        if args.so_mascarar:
+            for item in itens:
+                print(preparar_item(item))
+            raise SystemExit(0)
+        resultados = classificar_lote(itens)
+    except (OSError, ValueError) as erro:
+        print(type(erro).__name__)
+        raise SystemExit(1)
+    for resultado, destino in resultados:
+        if resultado is None:
+            print("revisar formato-invalido")
+        else:
+            print(destino, resultado.model_dump_json())

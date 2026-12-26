@@ -1,8 +1,13 @@
-# Fonte: fundamentos/fund-06.md:33, 78, 118, 154, 186, 221, 282, 322
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
+# Fontes: fundamentos/fund-06.md:33, 78, 118, 154, 186, 221, 282, 322 e prosa adjacente.
+# Revisão semântica humana pendente.
 
-# import explícito em fundamentos/fund-06.md:219
+# Traz o ambiente, os fios, os processos e o laço assíncrono
+import asyncio
 import os
+import time
+from concurrent.futures import ThreadPoolExecutor
+from multiprocessing import Pool
 
 # Divide um total em lotes completos e resto
 def lotes(total, tamanho):
@@ -34,12 +39,6 @@ def pode_enviar(online, pausado, pendentes):
     # Precisa estar online, livre e com itens
     return online and not pausado and pendentes > 0
 
-# Roda tarefas de espera em fios
-import time
-
-# Traz o executor de fios prontos
-from concurrent.futures import ThreadPoolExecutor
-
 # Finge uma chamada lenta a uma API ou LLM
 def consultar_falso(nome):
 
@@ -61,9 +60,6 @@ def consultar_varios(nomes, funcao=consultar_falso):
     # Devolve na mesma ordem da lista original
     return resultados
 
-# Roda trabalho pesado em processos
-from multiprocessing import Pool
-
 # Conta palavras: trabalho pesado de CPU
 def contar_palavras(texto):
 
@@ -78,15 +74,6 @@ def contar_em_paralelo(textos, processos=2):
 
         # Distribui os textos entre os processos
         return pool.map(contar_palavras, textos)
-
-# Só roda a demo quando o arquivo é executado
-if __name__ == "__main__":
-
-    # Chama a demonstração principal
-    main()
-
-# Espera sem travar nas tarefas assíncronas
-import asyncio
 
 # Finge uma chamada assíncrona a um modelo
 async def chamar_modelo_falso(nome, atraso=0.05):
@@ -150,6 +137,20 @@ def ler_saude(modulo=None):
         "processos": sum(1 for _ in modulo.process_iter()),
     }
 
+# Põe numa lista os recursos acima do limite
+def avaliar_saude(saude, limite=90):
+
+    # Lista vazia é máquina saudável
+    alertas = []
+
+    # CPU, memória e disco acima do limite viram alerta
+    for recurso in ("cpu", "memoria", "disco"):
+        if saude.get(recurso, 0) >= limite:
+            alertas.append(f"{recurso} acima de {limite}%")
+
+    # Devolve a lista de alertas
+    return alertas
+
 # Conecta no PostgreSQL usando o ambiente
 def conectar_postgres(modulo=None, ambiente=None):
 
@@ -198,3 +199,45 @@ SQL_HISTORICO = (
     # Mais recentes primeiro, com teto %s
     "ORDER BY id DESC LIMIT %s"
 )
+
+# Demonstração principal, sem rede e sem banco real
+def main():
+
+    # Confere as regras curtas de lote, espera e alerta
+    print("lotes(23, 5):", lotes(23, 5))
+    print("esperas:", [espera_backoff(i) for i in range(4)])
+    print("alertar:", precisa_alertar(95, 40))
+    print("enviar:", pode_enviar(True, False, 3))
+
+    # Consulta três servidores em fios, na ordem da lista
+    nomes = ["servidor-a", "servidor-b", "servidor-c"]
+    print("threads:", consultar_varios(nomes))
+
+    # Conta palavras de dois textos em processos separados
+    print("processos:", contar_em_paralelo(
+        ["um dois três", "quatro cinco"]))
+
+    # Chama três modelos falsos e um com tempo esgotado
+    print("asyncio:", asyncio.run(chamar_varios(nomes)))
+    print("timeout:", asyncio.run(
+        chamar_com_timeout("lento", 1, 0.1)))
+
+    # Lê a máquina real quando o psutil está instalado
+    try:
+        saude = ler_saude()
+    except ImportError:
+
+        # Sem psutil, a leitura fica indisponível sem derrubar o resto
+        print("saúde: indisponível (psutil não instalado)")
+        return
+
+    # Mostra as medidas e a lista de alertas
+    print("saúde:", saude)
+    print("alertas:", avaliar_saude(saude))
+
+
+# Só roda a demo quando o arquivo é executado
+if __name__ == "__main__":
+
+    # Chama a demonstração principal
+    main()

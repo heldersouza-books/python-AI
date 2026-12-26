@@ -4,6 +4,7 @@
 
 import json
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -32,3 +33,25 @@ def relatorio(pasta: Path, limite: int = 10,
         json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
     return dados
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("pasta", type=Path, help="Pasta para analisar")
+    parser.add_argument("--limite", type=int, default=10, help="Limite de percentual livre (padrão 10)")
+    parser.add_argument("--caminho", action="store_true", help="Usar caminho fixo /app")
+    args = parser.parse_args()
+
+    pasta = args.pasta
+    if args.caminho:
+        pasta = Path("/app")
+
+    try:
+        dados = relatorio(pasta, limite=args.limite)
+        print(f"Espaço livre: {dados['livre_percentual']}%")
+        print(f"Resultado: {dados['resultado']}")
+    except (ValueError, OSError) as erro:
+        print(type(erro).__name__)
+        raise SystemExit(1)
