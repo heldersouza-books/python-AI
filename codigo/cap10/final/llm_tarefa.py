@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-10.md:381, 423, 445
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 10 — Auditor de servidor Linux.
+
+Python para IA e Automação.
+"""
 
 # Traz a conversão para JSON
 import json

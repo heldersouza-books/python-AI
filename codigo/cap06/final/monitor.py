@@ -1,5 +1,8 @@
-# Fonte: capitulos/cap-06.md:100, 139, 192, 230, 269
-# RECONSTRUÍDO por montagem de blocos do manuscrito — não é original confirmado.
+"""monitor.py — Capítulo 6 — Monitor que não quebra.
+
+Python para IA e Automação.
+"""
+
 # Correção editorial 2026-12-26: alvos definido + breakpoint removido.
 
 import ipaddress

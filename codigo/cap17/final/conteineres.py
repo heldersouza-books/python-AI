@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-17.md:71,106,151,171 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""conteineres.py — Capítulo 17 — Automação de contêineres.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import json

@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-14.md:358, 445, 471
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 14 — Robô de portal web.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

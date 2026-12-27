@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-13.md:365, 452, 472
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 13 — Central de alertas.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

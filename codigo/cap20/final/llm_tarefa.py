@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-20.md:257, 334
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 20 — Pergunte aos seus manuais.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

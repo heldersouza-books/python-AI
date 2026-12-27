@@ -1,12 +1,10 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-05.md:432-440.
+"""desafio-real.py — Capítulo 5 — Caixa de ferramentas de rede.
 
-import argparse
-import contextlib
-import io
+Python para IA e Automação.
+"""
 
-with contextlib.redirect_stdout(io.StringIO()):
-    from ferramentas import broadcast_de, pertence, rede_de, total_enderecos
+from autoops.ferramentas import (broadcast_de, pertence, rede_de,
+                                 total_enderecos)
 
 
 def main() -> None:

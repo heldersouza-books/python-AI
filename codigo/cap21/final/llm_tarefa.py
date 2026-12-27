@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-21.md:322, 353, 375, 401
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 21 — Agente de diagnóstico com aprovação humana.
+
+Python para IA e Automação.
+"""
 
 # Avaliar o agente: código mede, LLM explica
 import json, os, re, urllib.request

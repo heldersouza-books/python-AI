@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-26.md:77,133,197,254 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""agente_prod.py — Capítulo 26 — Agentes de IA em produção.
+
+Python para IA e Automação.
+"""
 
 import json
 import re

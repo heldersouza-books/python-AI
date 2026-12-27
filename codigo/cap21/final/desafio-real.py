@@ -1,6 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-21.md:441 (CH-021-R); comando citado no capítulo e
-# no apêndice G: python desafio-real.py auditoria.jsonl
+"""desafio-real.py — Capítulo 21 — Agente de diagnóstico com aprovação humana.
+
+Python para IA e Automação.
+"""
+
 # Mostra só a contagem por tipo de evento, sem mostrar conteúdo nenhum.
 
 import argparse

@@ -6,7 +6,7 @@ diagnóstico estruturado conforme o serviço citado na evidência.
 Portal rodando e doente e fila parada viram incidente; a vpn
 saudável não gera proposta.
 
-Saída esperada (capitulos/cap-25.md, Etapa 10):
+Saída esperada (capítulo 25):
   Rodada: {'estado': 'pendente', 'incidentes': 2}
   Frase errada: recusada
   Aprovação: {'estado': 'aplicada', 'codigo': 'INC-...'}

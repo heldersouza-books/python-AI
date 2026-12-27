@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-06.md:329, 371, 393
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 6 — Monitor que não quebra.
+
+Python para IA e Automação.
+"""
 
 # Traz a conversão para JSON
 import json

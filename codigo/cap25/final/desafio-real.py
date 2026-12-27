@@ -1,6 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-25.md:723 (CH-025-R); comando do apêndice G:
-# python desafio-real.py --pasta .
+"""desafio-real.py — Capítulo 25 — Projeto final: central de operações.
+
+Python para IA e Automação.
+"""
+
 # Lista propostas pendentes (código, serviço e ação) e o resumo do
 # histórico, sem chamar modelo e sem rede. Somente leitura.
 

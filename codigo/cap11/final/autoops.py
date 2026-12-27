@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-11.md:79, 99, 131, 140, 166, 190, 213
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""autoops.py — Capítulo 11 — Comando `autoops` agendado.
+
+Python para IA e Automação.
+"""
 
 # Traz a leitura de opções da linha de comando
 import argparse

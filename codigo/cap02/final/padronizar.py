@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-02.md:86, 100, 114, 130, 166
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""padronizar.py — Capítulo 2 — Padronizador de nomes de máquinas e usuários.
+
+Python para IA e Automação.
+"""
 
 # Pede o nome da máquina
 maquina = input("Máquina: ")

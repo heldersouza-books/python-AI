@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fonte: capitulos/cap-25.md:343 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""avisos.py — Capítulo 25 — Projeto final: central de operações.
+
+Python para IA e Automação.
+"""
 
 import hashlib
 import json

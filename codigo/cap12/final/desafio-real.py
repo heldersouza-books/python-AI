@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-12.md:708-716.
+"""desafio-real.py — Capítulo 12 — Consulta de chamados e status via API.
+
+Python para IA e Automação.
+"""
 
 import os
 import sys

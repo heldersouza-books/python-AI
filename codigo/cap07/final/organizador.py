@@ -1,5 +1,8 @@
-# Fonte: capitulos/cap-07.md:98, 122, 146, 185, 210
-# RECONSTRUÍDO por montagem de blocos do manuscrito — não é original confirmado.
+"""organizador.py — Capítulo 7 — Organizador e rotina de limpeza e backup.
+
+Python para IA e Automação.
+"""
+
 # Correção editorial 2026-12-26: --dry-run e --executar implementados.
 
 from datetime import datetime

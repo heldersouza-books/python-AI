@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-12.md:553, 640, 666
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 12 — Consulta de chamados e status via API.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

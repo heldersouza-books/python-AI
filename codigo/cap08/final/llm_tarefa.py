@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-08.md:397, 439, 461
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 8 — Cadastro de usuários em lote (simulado).
+
+Python para IA e Automação.
+"""
 
 # Traz a conversão para JSON
 import json

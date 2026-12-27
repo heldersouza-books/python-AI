@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: fundamentos/fund-04.md:91,107-127,166,178,205.
-# Revisão semântica humana pendente.
+"""llm_local.py — Fundamento 4 — Sua primeira LLM local: instalar e chamar do Python.
+
+Python para IA e Automação.
+"""
 
 # Converte o pedido e a resposta em JSON
 import json

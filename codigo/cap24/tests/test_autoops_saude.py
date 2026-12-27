@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-24.md:81-99,105,135.
-# Revisão semântica humana pendente.
+"""test_autoops_saude.py — Capítulo 24.
+
+Python para IA e Automação.
+"""
 
 from collections import namedtuple
 from unittest.mock import Mock

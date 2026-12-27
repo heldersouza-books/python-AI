@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-09.md:390, 432, 454
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 9 — Relatório mensal automático.
+
+Python para IA e Automação.
+"""
 
 # Traz a conversão para JSON
 import json

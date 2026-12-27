@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-02.md:252, 329, 352
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 2 — Padronizador de nomes de máquinas e usuários.
+
+Python para IA e Automação.
+"""
 
 # Traz ferramentas da biblioteca padrão
 import json, os, re, urllib.request

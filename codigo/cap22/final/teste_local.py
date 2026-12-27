@@ -7,7 +7,7 @@ temporário e confere a auditoria, usando servidor_mcp.py e
 ferramentas_mcp.py de verdade. Requer o SDK mcp do
 requirements.txt instalado.
 
-Saída esperada (capitulos/cap-22.md):
+Saída esperada (capítulo 22):
     Ferramentas: consultar_estado, ler_logs
     Estado: {'servico': 'portal', 'estado': 'rodando',
     'saude': 'unhealthy'}

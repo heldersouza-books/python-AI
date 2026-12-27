@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-10.md:79, 119, 143, 175, 197, 235, 266
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""auditor.py — Capítulo 10 — Auditor de servidor Linux.
+
+Python para IA e Automação.
+"""
 
 # Traz a execução segura de comandos
 import subprocess

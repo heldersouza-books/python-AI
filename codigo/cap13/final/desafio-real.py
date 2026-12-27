@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-13.md:505-513.
+"""desafio-real.py — Capítulo 13 — Central de alertas.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import json

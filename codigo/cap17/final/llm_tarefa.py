@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-17.md:219, 296
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 17 — Automação de contêineres.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

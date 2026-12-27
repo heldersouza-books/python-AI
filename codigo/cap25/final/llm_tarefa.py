@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-25.md:593, 624, 646, 676
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 25 — Projeto final: central de operações.
+
+Python para IA e Automação.
+"""
 
 # Briefing da central: LLM monta, humano decide
 import json, os, re, urllib.request

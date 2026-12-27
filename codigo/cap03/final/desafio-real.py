@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-03.md:406-414.
+"""desafio-real.py — Capítulo 3 — Verificador de serviços no ar.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import socket

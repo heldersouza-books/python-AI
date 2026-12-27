@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-12.md:102, 129, 155, 180, 251, 325, 385, 422
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""chamados_api.py — Capítulo 12 — Consulta de chamados e status via API.
+
+Python para IA e Automação.
+"""
 
 # Traz ambiente, saída com código e pausa
 import os, sys, time

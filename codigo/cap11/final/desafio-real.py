@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-11.md:516-524.
+"""desafio-real.py — Capítulo 11 — Comando `autoops` agendado.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import sys

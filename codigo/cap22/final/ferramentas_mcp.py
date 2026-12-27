@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fonte: capitulos/cap-22.md:82-112 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""ferramentas_mcp.py — Capítulo 22 — Suas ferramentas em um servidor MCP.
+
+Python para IA e Automação.
+"""
 
 import json
 import re

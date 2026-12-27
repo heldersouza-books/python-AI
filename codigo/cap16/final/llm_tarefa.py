@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-16.md:264, 341
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 16 — Backup e conformidade de equipamentos de rede.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

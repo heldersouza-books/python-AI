@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-22.md:390 (CH-022-R).
+"""desafio-real.py — Capítulo 22 — Suas ferramentas em um servidor MCP.
+
+Python para IA e Automação.
+"""
+
 # Imprime o catálogo exposto (ferramentas, serviços, teto e transporte)
 # para aprovação, sem ligar servidor nenhum: lê só ferramentas_mcp.py.
 

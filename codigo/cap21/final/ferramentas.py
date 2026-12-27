@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-21.md:70,93,125 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""ferramentas.py — Capítulo 21 — Agente de diagnóstico com aprovação humana.
+
+Python para IA e Automação.
+"""
 
 import json
 import os

@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-04.md:546-554.
+"""desafio-real.py — Capítulo 4 — Inventário de ativos.
+
+Python para IA e Automação.
+"""
 
 inventario_a = [
     {"nome": "orbital-srv01", "tipo": "servidor"},

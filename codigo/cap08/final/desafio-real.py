@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-08.md:523-531.
+"""desafio-real.py — Capítulo 8 — Cadastro de usuários em lote (simulado).
+
+Python para IA e Automação.
+"""
 
 import argparse
 import csv

@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-18.md:241, 318
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 18 — Assistente que explica erros.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

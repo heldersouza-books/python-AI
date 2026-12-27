@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-23.md:204,229,253 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""painel.py — Capítulo 23 — Painel e API interna de automações.
+
+Python para IA e Automação.
+"""
 
 import html
 import os

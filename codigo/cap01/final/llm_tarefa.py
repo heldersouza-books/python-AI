@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-01.md:252, 329, 340
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 1 — Relatório de saúde do computador.
+
+Python para IA e Automação.
+"""
 
 # Traz ferramentas da biblioteca padrão
 import json, os, re, urllib.request

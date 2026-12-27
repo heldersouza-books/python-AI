@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-15.md:450 (CH-015-R).
+"""desafio-real.py — Capítulo 15 — Manutenção de vários servidores.
+
+Python para IA e Automação.
+"""
+
 # Somente leitura: roda "disco" e "memoria" da lista fixa de servidores.py,
 # reusando a mesma lista conferida e a mesma configuração nas duas leituras.
 

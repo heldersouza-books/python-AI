@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-01.md:377-385.
+"""desafio-real.py — Capítulo 1 — Relatório de saúde do computador.
+
+Python para IA e Automação.
+"""
 
 import shutil
 

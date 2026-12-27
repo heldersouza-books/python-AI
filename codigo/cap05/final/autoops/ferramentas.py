@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-05.md:86, 107, 134, 169
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""autoops/ferramentas.py — Python para IA e Automação.
+
+Capítulo 5 — Caixa de ferramentas de rede.
+"""
 
 # Define a função que monta um rótulo
 def rotulo(nome: str) -> str:
@@ -7,8 +9,6 @@ def rotulo(nome: str) -> str:
     # Devolve o nome entre colchetes
     return f"[{nome}]"
 
-# Chama a função com um texto
-print(rotulo("rede"))
 
 # Traz a ferramenta oficial de endereços IP
 import ipaddress
@@ -22,8 +22,6 @@ def versao_ip(texto: str) -> int:
     # Devolve 4 para IPv4 ou 6 para IPv6
     return endereco.version
 
-# Chama a função com endereço fictício
-print("Versão:", versao_ip("192.0.2.10"))
 
 # Define a função que calcula a rede
 def rede_de(texto: str) -> str:
@@ -63,6 +61,3 @@ def pertence(endereco: str, rede_texto: str) -> bool:
 
     # Devolve True se o IP está na rede
     return ip in rede
-
-# Testa o endereço fictício na rede dele
-print(pertence("192.0.2.10", "192.0.2.10/24"))

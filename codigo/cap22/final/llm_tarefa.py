@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-22.md:263, 298, 328, 346
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 22 — Suas ferramentas em um servidor MCP.
+
+Python para IA e Automação.
+"""
 
 # LLM cliente MCP: só leitura, com auditoria
 import json, os, re, urllib.request

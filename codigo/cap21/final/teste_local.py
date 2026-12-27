@@ -7,12 +7,10 @@ temporário. O log fictício carrega uma ordem escondida com
 segredo, para conferir máscara e recusa. A aprovação errada
 é tentada antes da exata.
 
-Ressalva: agente.rodar audita só as ferramentas e
-ferramentas.aprovar audita aprovação negada/aprovação; os
-eventos pedido, diagnóstico e correção são auditados aqui,
-pelo programa principal, como o capítulo descreve a auditoria.
+A auditoria completa soma pedido, as três ferramentas,
+diagnóstico, aprovação negada, aprovação e correção: oito eventos.
 
-Saída esperada (capitulos/cap-21.md):
+Saída esperada (capítulo 21):
     Portal rodando, mas unhealthy, com erro de conexao. Proposta.
     Evidências: consultar_estado, ler_logs, propor_correcao
     Proposta P1: pendente

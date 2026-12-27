@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-24.md:328, 370, 404
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 24 — Entrega confiável.
+
+Python para IA e Automação.
+"""
 
 # Regressão de prompt no CI, sem rede
 import hashlib, json, os, re, urllib.request

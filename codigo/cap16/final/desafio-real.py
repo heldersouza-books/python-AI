@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-16.md:390 (CH-016-R).
+"""desafio-real.py — Capítulo 16 — Backup e conformidade de equipamentos de rede.
+
+Python para IA e Automação.
+"""
+
 # Somente leitura: coleta um roteador por vez, guarda backup mascarado de
 # cada um e conta os problemas de conformidade. Não corrige nenhum.
 

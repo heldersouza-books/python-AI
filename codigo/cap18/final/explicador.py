@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-18.md:71,88,113,136,163 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""explicador.py — Capítulo 18 — Assistente que explica erros.
+
+Python para IA e Automação.
+"""
 
 import json
 import os

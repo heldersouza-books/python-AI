@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-03.md:86, 107, 122, 161, 202
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""verificador.py — Capítulo 3 — Verificador de serviços no ar.
+
+Python para IA e Automação.
+"""
 
 # Guarda o alvo de teste
 alvo = "192.0.2.10"

@@ -1,11 +1,7 @@
-# Fonte: capitulos/cap-05.md:194, 210
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""caixa.py — Python para IA e Automação.
 
-# Importa a função que calcula a rede
-from ferramentas import rede_de
-
-# Mostra a rede do endereço fictício
-print("Rede:", rede_de("192.0.2.10/24"))
+Capítulo 5 — Caixa de ferramentas de rede.
+"""
 
 # Importa as funções do pacote autoops
 from autoops.ferramentas import broadcast_de

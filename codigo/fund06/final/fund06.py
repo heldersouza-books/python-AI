@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: fundamentos/fund-06.md:33, 78, 118, 154, 186, 221, 282, 322 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""fund06.py — Fundamento 6 — Concorrência, sistema e banco de dados.
+
+Python para IA e Automação.
+"""
 
 # Traz o ambiente, os fios, os processos e o laço assíncrono
 import asyncio

@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-24.md:449 (CH-024-R).
+"""desafio-real.py — Capítulo 24 — Entrega confiável.
+
+Python para IA e Automação.
+"""
+
 # Confere os arquivos obrigatórios da entrega e as versões fixadas,
 # sem rede e sem segredo, e imprime o que está presente ou faltando.
 # Somente leitura: não grava nada na pasta conferida.

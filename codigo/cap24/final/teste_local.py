@@ -4,7 +4,7 @@ Prova o núcleo de saúde sem tocar no disco real: um Mock devolve a
 medição inventada na fronteira (disco) e a lógica do capítulo
 classifica, grava o relatório em pasta temporária e é conferida.
 
-Saída esperada (capitulos/cap-24.md, Etapa 3):
+Saída esperada (capítulo 24):
   Com espaço: ok 25.0
   Sem espaço: falha 5.0
   Limite padrão: 10

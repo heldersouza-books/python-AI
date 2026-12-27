@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-09.md:515-523.
+"""desafio-real.py — Capítulo 9 — Relatório mensal automático.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import csv

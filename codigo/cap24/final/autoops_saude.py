@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fonte: capitulos/cap-24.md:81-99 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""autoops_saude.py — Capítulo 24 — Entrega confiável.
+
+Python para IA e Automação.
+"""
 
 import json
 import shutil

@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-19.md:69,100,129,149 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""triagem.py — Capítulo 19 — Triagem de logs e chamados.
+
+Python para IA e Automação.
+"""
 
 import os
 import re

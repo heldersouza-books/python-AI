@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-19.md:361 (CH-019-R).
+"""desafio-real.py — Capítulo 19 — Triagem de logs e chamados.
+
+Python para IA e Automação.
+"""
+
 # Lê o arquivo de resultados já classificados, valida cada classificação
 # contra o mesmo formato (Triagem) e mostra só urgente e revisar.
 # Aceita lista JSON de classificações ou linhas "fila {json}" da triagem.py.

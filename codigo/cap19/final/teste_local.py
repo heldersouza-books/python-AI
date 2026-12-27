@@ -4,7 +4,7 @@ Prova o desenho sem rede: modelo falso com httpx.MockTransport
 classifica quatro itens fictícios e o resultado é medido contra
 o gabarito, usando triagem.py de verdade.
 
-Saída esperada (capitulos/cap-19.md):
+Saída esperada (capítulo 19):
     urgente disco alta (0.92)
     normal acesso media (0.88)
     normal rede baixa (0.81)

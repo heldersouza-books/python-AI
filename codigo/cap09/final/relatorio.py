@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-09.md:98,142,166,188,229,275,293.
-# Revisão semântica humana pendente.
+"""relatorio.py — Capítulo 9 — Relatório mensal automático.
+
+Python para IA e Automação.
+"""
 
 # Traz a leitura de planilha em texto
 import csv

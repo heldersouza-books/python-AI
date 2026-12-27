@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-11.md:373, 460, 483
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 11 — Comando `autoops` agendado.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-25.md:128,177,199,216,255,324 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""nucleo.py — Capítulo 25 — Projeto final: central de operações.
+
+Python para IA e Automação.
+"""
 
 import hashlib
 import json

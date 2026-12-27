@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-04.md:425, 502, 513
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 4 — Inventário de ativos.
+
+Python para IA e Automação.
+"""
 
 # Traz ferramentas da biblioteca padrão
 import json, os, re, urllib.request

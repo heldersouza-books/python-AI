@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-20.md:70,99 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""indice.py — Capítulo 20 — Pergunte aos seus manuais.
+
+Python para IA e Automação.
+"""
 
 import json
 import os
@@ -94,6 +95,9 @@ def ler_manuais(pasta: Path) -> list[dict]:
             mascarar(texto), caminho.stem, caminho.name))
         if len(fragmentos) > MAX_FRAGMENTOS:
             raise ValueError("mais de 500 fragmentos")
+    # Código curto de citação, em ordem de leitura: F1, F2, ...
+    for numero, fragmento in enumerate(fragmentos, 1):
+        fragmento["id"] = f"F{numero}"
     return fragmentos
 
 
@@ -174,7 +178,7 @@ def main(argv=None) -> int:
     if not args.modelo:
         parser.error("defina --modelo ou MODELO_EMBEDDINGS_LOCAL")
     try:
-        with httpx.Client(timeout=120) as cliente:
+        with httpx.Client(timeout=120, trust_env=False) as cliente:
             fragmentos, vetores = indexar(args.pasta, args.modelo, cliente)
         salvar_indice(args.indice, args.modelo, fragmentos, vetores)
     except (OSError, ValueError, httpx.HTTPError) as erro:

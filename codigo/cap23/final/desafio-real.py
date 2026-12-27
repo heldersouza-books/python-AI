@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-23.md:462 (CH-023-R).
+"""desafio-real.py — Capítulo 23 — Painel e API interna de automações.
+
+Python para IA e Automação.
+"""
+
 # Lê o banco do ambiente (PAINEL_BANCO) em modo somente leitura e imprime
 # total, ok, falha, período e as últimas falhas mascaradas.
 # Não liga painel nenhum.

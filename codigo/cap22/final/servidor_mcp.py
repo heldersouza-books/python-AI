@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-22.md:113,142,170,186; companheiro: cap-22.md:82-112.
-# Revisão semântica humana pendente.
+"""servidor_mcp.py — Capítulo 22 — Suas ferramentas em um servidor MCP.
+
+Python para IA e Automação.
+"""
 
 import os
 from pathlib import Path

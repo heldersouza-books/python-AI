@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-02.md:374-382.
+"""desafio-real.py — Capítulo 2 — Padronizador de nomes de máquinas e usuários.
+
+Python para IA e Automação.
+"""
 
 import argparse
 

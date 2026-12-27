@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: fundamentos/fund-01.md:186 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""operacoes.py — Fundamento 1 — Python do zero: variável, texto e número.
+
+Python para IA e Automação.
+"""
 
 a = 10
 b = 3

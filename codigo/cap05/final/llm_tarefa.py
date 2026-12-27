@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-05.md:313, 390, 401
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 5 — Caixa de ferramentas de rede.
+
+Python para IA e Automação.
+"""
 
 # Traz ferramentas da biblioteca padrão
 import json, os, re, urllib.request

@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-15.md:302, 389, 415
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 15 — Manutenção de vários servidores.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re

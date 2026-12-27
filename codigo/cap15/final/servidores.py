@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-15.md:68,91,120,164,202,225 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""servidores.py — Capítulo 15 — Manutenção de vários servidores.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import json

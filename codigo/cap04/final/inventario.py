@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-04.md:86, 109, 133, 178, 228, 270, 347, 352
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""inventario.py — Capítulo 4 — Inventário de ativos.
+
+Python para IA e Automação.
+"""
 
 # Lista com os nomes da primeira planilha
 nomes = ["orbital-srv01", "orbital-srv02"]

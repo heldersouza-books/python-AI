@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-23.md:353, 384, 401, 424
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 23 — Painel e API interna de automações.
+
+Python para IA e Automação.
+"""
 
 # Resumo p/ reunião: números dos registros
 import json, os, re, urllib.request

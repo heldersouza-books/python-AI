@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-19.md:232, 309
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 19 — Triagem de logs e chamados.
+
+Python para IA e Automação.
+"""
 
 # Traz JSON, ambiente e padrões de texto
 import json, os, re
@@ -10,7 +12,6 @@ from urllib.error import URLError
 # Envia o pedido HTTP da biblioteca padrão
 from urllib.request import urlopen
 
-# constante definida no texto em capitulos/cap-19.md:230
 CATEGORIAS_PERMITIDAS = ("rede", "acesso", "disco", "aplicacao", "outro")
 
 # Endereço fixo do Ollama na própria máquina

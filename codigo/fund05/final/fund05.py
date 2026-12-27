@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: fundamentos/fund-05.md:22,51,73,97,121,153,195,262 e prosa:145-153.
-# Revisão semântica humana pendente.
+"""fund05.py — Fundamento 5 — Python prático: tuplas, classes e atalhos.
+
+Python para IA e Automação.
+"""
 
 import functools
 import re

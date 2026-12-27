@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-03.md:291, 368, 379
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 3 — Verificador de serviços no ar.
+
+Python para IA e Automação.
+"""
 
 # Traz ferramentas da biblioteca padrão
 import json, os, re, urllib.request

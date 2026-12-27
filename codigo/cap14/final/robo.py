@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-14.md:74,105,140,178,205,233,268 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""robo.py — Capítulo 14 — Robô de portal web.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import hashlib

@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-23.md:90,101,136,163,185 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""banco.py — Capítulo 23 — Painel e API interna de automações.
+
+Python para IA e Automação.
+"""
 
 import re
 import sqlite3

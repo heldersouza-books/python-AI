@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-14.md:508-516.
+"""desafio-real.py — Capítulo 14 — Robô de portal web.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import os

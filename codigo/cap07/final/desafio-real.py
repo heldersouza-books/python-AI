@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-07.md:420-428.
+"""desafio-real.py — Capítulo 7 — Organizador e rotina de limpeza e backup.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import hashlib

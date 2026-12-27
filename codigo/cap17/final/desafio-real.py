@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-17.md:339 (CH-017-R).
+"""desafio-real.py — Capítulo 17 — Automação de contêineres.
+
+Python para IA e Automação.
+"""
+
 # Somente leitura: percorre só os nomes autorizados e mostra estado, saúde
 # e ação planejada. Não inicia nem reinicia nenhum contêiner.
 

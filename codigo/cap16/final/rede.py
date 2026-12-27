@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-16.md:70,103,123,149,211 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""rede.py — Capítulo 16 — Backup e conformidade de equipamentos de rede.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import difflib

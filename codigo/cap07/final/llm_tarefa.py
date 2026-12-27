@@ -1,5 +1,7 @@
-# Fonte: capitulos/cap-07.md:294, 336, 358
-# Reconstruído por montagem de blocos na remediação — verificar antes de publicar.
+"""llm_tarefa.py — Capítulo 7 — Organizador e rotina de limpeza e backup.
+
+Python para IA e Automação.
+"""
 
 # Traz a conversão para JSON
 import json

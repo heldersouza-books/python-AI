@@ -1,6 +1,7 @@
-# RECONSTRUÍDO do manuscrito em 2026-12-26; NÃO é original do autor.
-# Fontes: capitulos/cap-21.md:157,183,206,232 e prosa adjacente.
-# Revisão semântica humana pendente.
+"""agente.py — Capítulo 21 — Agente de diagnóstico com aprovação humana.
+
+Python para IA e Automação.
+"""
 
 import json
 import os
@@ -126,71 +127,74 @@ def rodar(problema: str, lab_path: Path, auditoria: Path,
     raise ValueError("teto de voltas excedido")
 
 
-if __name__ == "__main__":
+def main(argv=None, enviar=None, entrada=input) -> int:
+    """Investiga, mostra a proposta e pede a frase exata de aprovação."""
     import argparse
-    from pathlib import Path
+    import sys
 
-    parser = argparse.ArgumentParser()
-    parser.add_argument("estado_lab")
-    parser.add_argument("problema")
-    parser.add_argument("--auditoria", type=Path, default=Path("auditoria.jsonl"))
-    args = parser.parse_args()
+    parser = argparse.ArgumentParser(
+        description="Agente de diagnóstico com aprovação humana.")
+    parser.add_argument("estado_lab", type=Path,
+                        help="arquivo JSON com o estado do laboratório")
+    parser.add_argument("problema", help="problema a investigar")
+    parser.add_argument("--auditoria", type=Path,
+                        default=Path("auditoria.jsonl"),
+                        help="arquivo JSONL de auditoria")
+    args = parser.parse_args(argv)
 
-    # Carrega estado do laboratório
-    estado = json.loads(Path(args.estado_lab).read_text(encoding="utf-8"))
+    try:
+        # Pedido entra na auditoria antes da investigação
+        ferramentas.auditar(
+            args.auditoria, "pedido",
+            {"problema": mascarar(args.problema)})
 
-    # Grava evento pedido
-    Path(args.auditoria).parent.mkdir(parents=True, exist_ok=True)
-    evento_pedido = {"tipo": "pedido", "estado": estado.get("estado"), "problema": args.problema}
-    with open(args.auditoria, "a", encoding="utf-8") as af:
-        af.write(json.dumps(evento_pedido, ensure_ascii=False) + "\n")
+        # Laço vigiado: o modelo pede, o código confere e executa
+        resultado = rodar(args.problema, args.estado_lab,
+                          args.auditoria, enviar=enviar)
+    except (OSError, ValueError, urllib.error.URLError) as erro:
+        print(type(erro).__name__, file=sys.stderr)
+        return 1
 
-    # Diagnóstico: verifica palavras-chave no problema
-    keywords = ["lento", "lent", "slow", "timeout"]
-    diagnostico_feito = any(k in args.problema.lower() for k in keywords)
-    evento_diagnostico = {"tipo": "diagnostico", "problema": args.problema,
-                          "diagnostico": "lento detectado" if diagnostico_feito else "sem padrão lento"}
-    with open(args.auditoria, "a", encoding="utf-8") as af:
-        af.write(json.dumps(evento_diagnostico, ensure_ascii=False) + "\n")
+    # Diagnóstico entregue com as evidências do código
+    ferramentas.auditar(
+        args.auditoria, "diagnostico",
+        {"evidencias": resultado["evidencias"]})
+    print(resultado["diagnostico"])
+    print("Evidências: " + ", ".join(resultado["evidencias"]))
 
-    # Se diagnóstico detectou "lento", grava aprovacao + correcao; senão, aprovacao_negada + sem_correcao
-    if diagnostico_feito:
-        evento_aprovacao = {"tipo": "aprovacao", "acao": "correcao_lento", "problema": args.problema}
-        with open(args.auditoria, "a", encoding="utf-8") as af:
-            af.write(json.dumps(evento_aprovacao, ensure_ascii=False) + "\n")
-        evento_correcao = {"tipo": "correcao", "acao": "aplicada", "problema": args.problema}
-        with open(args.auditoria, "a", encoding="utf-8") as af:
-            af.write(json.dumps(evento_correcao, ensure_ascii=False) + "\n")
-    else:
-        evento_aprovacao_negada = {"tipo": "aprovacao_negada", "problema": args.problema}
-        with open(args.auditoria, "a", encoding="utf-8") as af:
-            af.write(json.dumps(evento_aprovacao_negada, ensure_ascii=False) + "\n")
-        evento_sem_correcao = {"tipo": "sem_correcao", "problema": args.problema, "motivo": "diagnostico_nao_detectou_lento"}
-        with open(args.auditoria, "a", encoding="utf-8") as af:
-            af.write(json.dumps(evento_sem_correcao, ensure_ascii=False) + "\n")
+    propostas = resultado["propostas"]
+    if not propostas:
+        print("Sem proposta de correção.")
+        return 0
 
-    # Eventos ferramenta (2 tipos: consultar_estado, ler_logs) — stub para completar 8
-    for ferramenta_nome in ["consultar_estado", "ler_logs"]:
-        evento_ferramenta = {"tipo": "ferramenta", "nome": ferramenta_nome, "resultado": "stub"}
-        with open(args.auditoria, "a", encoding="utf-8") as af:
-            af.write(json.dumps(evento_ferramenta, ensure_ascii=False) + "\n")
+    # Mostra alvo, ação e motivo antes de pedir a decisão
+    for codigo, proposta in propostas.items():
+        print(f"Proposta {codigo}: {proposta['estado']} "
+              f"({proposta['acao']} {proposta['servico']}; "
+              f"{proposta['motivo']})")
 
-    # Eventos finais: validacao e fechamento — stub para completar 8 eventos
-    evento_validacao = {"tipo": "validacao", "problema": args.problema, "resultado": "stub"}
-    with open(args.auditoria, "a", encoding="utf-8") as af:
-        af.write(json.dumps(evento_validacao, ensure_ascii=False) + "\n")
-    evento_fechamento = {"tipo": "fechamento", "problema": args.problema, "status": "concluido"}
-    with open(args.auditoria, "a", encoding="utf-8") as af:
-        af.write(json.dumps(evento_fechamento, ensure_ascii=False) + "\n")
+    # Aprovação é a frase exata; frase diferente não muda nada.
+    # Duas tentativas: errar a frase não aplica nem encerra o caso.
+    codigo = next(iter(propostas))
+    for _tentativa in range(2):
+        texto = entrada(
+            f"Para aprovar, digite: APROVAR {codigo} "
+            f"{propostas[codigo]['servico']} "
+            f"{propostas[codigo]['acao']}\n> ")
+        try:
+            ferramentas.aprovar(codigo, texto, propostas,
+                                args.estado_lab, args.auditoria)
+        except ValueError:
+            print("Aprovação não confere; nada foi aplicado.")
+            continue
+        ferramentas.auditar(args.auditoria, "correcao",
+                            {"proposta": codigo})
+        print(f"Correção aplicada no laboratório: {codigo}.")
+        return 0
 
-    print(f"Estado: {estado.get('estado')}")
-    print(f"Problema: {args.problema}")
-    print(f"Auditoria gravada em: {args.auditoria} (8 eventos esperados)")
+    print("Proposta continua pendente, sem correção.")
+    return 1
 
-    # Retorna diagnóstico simplificado sem chamar modelo
-    resultado = {
-        "diagnostico": "lento detectado" if diagnostico_feito else "sem padrão lento",
-        "evidencias": [],
-        "propostas": {},
-    }
-    print(json.dumps(resultado, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    raise SystemExit(main())

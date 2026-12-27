@@ -1,5 +1,8 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-18.md:361 (CH-018-R).
+"""desafio-real.py — Capítulo 18 — Assistente que explica erros.
+
+Python para IA e Automação.
+"""
+
 # Separa o último traceback do registro, mascara e limita como o explicador
 # e mostra o texto pronto. Não chama o modelo.
 

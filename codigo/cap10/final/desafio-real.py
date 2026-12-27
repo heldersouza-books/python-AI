@@ -1,5 +1,7 @@
-# RECONSTRUÍDO do enunciado em 2026-12-26; solução oficial do autor não estava disponível.
-# Fonte: capitulos/cap-10.md:510-518.
+"""desafio-real.py — Capítulo 10 — Auditor de servidor Linux.
+
+Python para IA e Automação.
+"""
 
 import argparse
 import os

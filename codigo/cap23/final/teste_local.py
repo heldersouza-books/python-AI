@@ -4,7 +4,7 @@ Prova o painel sem rede: semeia um banco temporário com três
 execuções (uma falha com segredo fictício no detalhe) e chama o
 aplicativo em memória com o cliente de teste do FastAPI.
 
-Saída esperada (capitulos/cap-23.md, Etapa 6):
+Saída esperada (capítulo 23):
   Sem login: 401
   Execuções: 3
   Mais nova: inventario ok
